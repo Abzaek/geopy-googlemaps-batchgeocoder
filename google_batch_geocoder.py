@@ -93,15 +93,15 @@ def process_addresses_from_csv():
                 for column_name in NEW_COLUMNS_NAME:
                     try:
                         temp_row.append(location[column_name])
-                    except BaseException as error:
-                        print(error)
+                    except Exception as err:
+                        print(err)
                         temp_row.append('')
 
                 # Finally append your row with geocoded values with csvwriter.writerow(temp_row)
                 try:
                     writer.writerow(temp_row)
-                except BaseException as error:
-                    print(error)
+                except Exception as err:
+                    print(err)
                     print(temp_row)
 
 
@@ -141,12 +141,12 @@ def geocode_address(geo_locator, line_address, component_restrictions=None, retr
             location_result = {"Lat": 0, "Long": 0, "Error": error_message, "formatted_address": "",
                                "location_type": ""}
     # To retry because intermittent failures and timeout sometimes occurs
-    except BaseException as error:
+    except Exception as err:
         if retry_counter < RETRY_COUNTER_CONST:
             time.sleep(5)
             return geocode_address(geo_locator, line_address, component_restrictions, retry_counter + 1)
         else:
-            location_result = {"Lat": 0, "Long": 0, "Error": error, "formatted_address": "",
+            location_result = {"Lat": 0, "Long": 0, "Error": err, "formatted_address": "",
                                "location_type": ""}
 
     print("address line     : {0}".format(line_address))
